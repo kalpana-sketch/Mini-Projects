@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dad Jokes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f6bebe;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-radius: 10px;
+        }
+        h1 {
+            color: #333;
+        }
+        .api_body {
+            margin: 20px 0;
+            font-size: 1.2em;
+            color: #555;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: #f37f7f;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #de4b4b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to dad jokes!</h1>
+        <section class="api_body"></section>
+        <button id="fetchJoke">Get another Joke</button>
+    </div>
+
+    <script>
+        const apiBody = document.querySelector(".api_body");
+        <!-- const apiUrl = "https://jsonplaceholder.typicode.com/posts/1"; -->
+        const apiUrl = "https://icanhazdadjoke.com/";
+
+        const fetchData = () => {
+            fetch(apiUrl, {
+                headers: {
+                    Accept: "application/json",
+                },
+            })
+            .then((res) => {
+                console.log(res);
+                return res.json();
+            })
+            .then((data) => {
+                console.log(data.joke);
+                apiBody.innerHTML = data.joke;
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+        };
+
+        document.getElementById("fetchJoke").addEventListener("click", fetchData);
+    </script>
+    
+</body>
+</html>
